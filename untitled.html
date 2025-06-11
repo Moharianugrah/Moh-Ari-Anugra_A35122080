@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deteksi Curah Hujan</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #83a4d4, #b6fbff);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    input[type="number"] {
+      padding: 10px;
+      width: 80%;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #3498db;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+    }
+
+    .hasil {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Deteksi Curah Hujan</h1>
+    <input type="number" id="curahInput" placeholder="Masukkan curah hujan (mm/hari)">
+    <button onclick="deteksiCurah()">Deteksi</button>
+    <div class="hasil" id="hasilDeteksi"></div>
+  </div>
+
+  <footer>By Moh Ari Anugrah</footer>
+
+  <script>
+    function deteksiCurah() {
+      const input = document.getElementById("curahInput").value;
+      const hasil = document.getElementById("hasilDeteksi");
+      const curah = parseFloat(input);
+
+      if (isNaN(curah) || curah < 0) {
+        hasil.innerText = "Masukkan angka yang valid!";
+        hasil.style.color = "red";
+        return;
+      }
+
+      let kategori = "";
+
+      if (curah < 50) {
+        kategori = "Curah Hujan Rendah ☀️";
+        hasil.style.color = "#f39c12";
+      } else if (curah <= 100) {
+        kategori = "Curah Hujan Sedang 🌧️";
+        hasil.style.color = "#2980b9";
+      } else {
+        kategori = "Curah Hujan Tinggi ⛈️";
+        hasil.style.color = "#c0392b";
+      }
+
+      hasil.innerText = `Kategori: ${kategori}`;
+    }
+  </script>
+
+</body>
+</html>
